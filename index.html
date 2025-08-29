@@ -1,1 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magee Plumbing - Professional Plumbing Services in Green Bay, WI</title>
+    <meta name="description" content="Magee Plumbing provides expert plumbing services in Green Bay, Wisconsin. 27+ years of experience in repairs, installations, and remodeling. Call (920) 498-9727.">
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Focus management for accessibility */
+        *:focus {
+            outline: 3px solid #ffd700;
+            outline-offset: 2px;
+        }
+
+        /* Skip links */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            text-decoration: none;
+            border-radius: 0 0 4px 4px;
+            z-index: 1000;
+            transition: top 0.3s ease;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            text-decoration: none;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .phone-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e74c3c;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .phone-number:hover,
+        .phone-number:focus {
+            color: #c0392b;
+            transform: scale(1.05);
+        }
+
+        .hours {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            text-align: right;
+        }
+
+        /* Navigation */
+        nav {
+            background: #34495e;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            margin: 0;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: left 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus {
+            background: #2c3e50;
+            transform: translateY(-2px);
+        }
+
+        .nav-link:hover::before,
+        .nav-link:focus::before {
+            left: 0;
+        }
+
+        /* Main Content */
+        main {
+            background: #fff;
+            margin: 2rem 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="tools" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23tools)"/></svg>');
+            color: #fff;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 49%, rgba(255, 255, 255, 0.1) 50%, transparent 51%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero .cta {
+            display: inline-block;
+            background: #e74c3c;
+            color: #fff;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero .cta:hover,
+        .hero .cta:focus {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 3rem 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: #34495e;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .service-card:hover,
+        .service-card:focus-within {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Reviews Section */
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .review-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .reviewer {
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        .stars {
+            color: #f39c12;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .contact-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .contact-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .contact-info {
+            font-size: 1.1rem;
+            color: #34495e;
+            line-height: 1.6;
+        }
+
+        .contact-link {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .contact-link:hover,
+        .contact-link:focus {
+            color: #c0392b;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover,
+        .footer-links a:focus {
+            color: #3498db;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-list {
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .services-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card,
+            .contact-card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            * {
+                background: white !important;
+                color: black !important;
+            }
+
+            .hero {
+                background: white !important;
+                color: black !important;
+            }
+
+            .nav-link,
+            .phone-number,
+            .cta {
+                color: black !important;
+            }
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --bg-color: #000;
+                --text-color: #fff;
+                --link-color: #00ff00;
+            }
+
+            body {
+                background: var(--bg-color);
+                color: var(--text-color);
+            }
+
+            a {
+                color: var(--link-color);
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" aria-label="Magee Plumbing Home">Magee Plumbing</a>
+                <div class="contact-header">
+                    <a href="tel:920-498-9727" class="phone-number" aria-label="Call Magee Plumbing at 920-498-9727">(920) 498-9727</a>
+                    <div class="hours">
+                        <div><strong>Business Hours:</strong></div>
+                        <div>Mon–Fri 8 AM–5 PM</div>
+                        <div>Closed Sat–Sun</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav role="navigation" aria-label="Main Navigation">
+        <div class="container">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="#reviews" class="nav-link">Reviews</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Professional Plumbing Services in Green Bay</h1>
+                    <p class="subtitle">27+ Years of Trusted, Reliable Service</p>
+                    <a href="tel:920-498-9727" class="cta" aria-label="Call now for plumbing service">Call Now for Service</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <section id="services" aria-labelledby="services-heading">
+                <h2 id="services-heading">Our Professional Services</h2>
+                <p>At Magee Plumbing, we specialize in comprehensive plumbing solutions for residential and commercial properties in Green Bay and surrounding areas. Our experienced team handles everything from small repairs to major installations.</p>
+                
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">🔧</div>
+                        <h3>Plumbing Repairs</h3>
+                        <p>Expert repair services for leaky faucets, broken pipes, running toilets, and all plumbing emergencies. We diagnose issues quickly and provide lasting solutions.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">🚿</div>
+                        <h3>Bathroom Remodeling</h3>
+                        <p>Complete bathroom renovations including fixture replacements, vanity installations, and basement bathroom construction. Transform your space with professional craftsmanship.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">🍴</div>
+                        <h3>Kitchen Plumbing</h3>
+                        <p>Kitchen sink installations, garbage disposal repairs, dishwasher connections, and complete kitchen remodeling plumbing services.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">⚡</div>
+                        <h3>Emergency Services</h3>
+                        <p>Available by appointment for urgent plumbing issues. We understand plumbing emergencies don't wait for convenient times.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">🔄</div>
+                        <h3>Re-piping Services</h3>
+                        <p>Complete pipe replacement and re-piping services for older homes and buildings. Upgrade to modern, reliable plumbing systems.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">🏠</div>
+                        <h3>Fixture Installation</h3>
+                        <p>Professional installation of sinks, faucets, toilets, water heaters, and all plumbing fixtures with precision and care.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="about" aria-labelledby="about-heading">
+                <h2 id="about-heading">About Magee Plumbing</h2>
+                <div class="about-content">
+                    <div>
+                        <p>For over 27 years, Magee Plumbing has been Green Bay's trusted choice for professional plumbing services. Under the expert leadership of owner Jeff Magee, our company has built a reputation for honest, reliable service at fair rates.</p>
+                        
+                        <p>We specialize in the projects that matter most to homeowners - from small repairs and fixture replacements to complete bathroom remodeling and basement bathroom installations. Our team listens carefully to our customers' needs and provides solutions that exceed expectations.</p>
+                        
+                        <p>Whether you're dealing with a leaky spigot, planning a kitchen renovation, or need emergency plumbing repairs, Magee Plumbing delivers quality workmanship and exceptional customer service every time.</p>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-number">27+</span>
+                            <span class="stat-label">Years of Experience</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Licensed & Insured</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">★★★★★</span>
+                            <span class="stat-label">Customer Rated</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Emergency Support</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reviews" aria-labelledby="reviews-heading">
+                <h2 id="reviews-heading">Customer Reviews</h2>
+                <p>Don't just take our word for it - see what our satisfied customers have to say about our professional plumbing services in Green Bay.</p>
+                
+                <div class="reviews-container">
+                    <article class="review-card">
+                        <div class="stars" aria-label="5 star rating">★★★★★</div>
+                        <blockquote class="review-text">"Jeff from Magee Plumbing is absolutely fantastic! He's honest, does quality work, and his pricing is very reasonable. He even provided emergency service on Thanksgiving Eve when we had a plumbing crisis. Highly recommended!"</blockquote>
+                        <cite class="reviewer">- Sarah M., Green Bay</cite>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="stars" aria-label="5 star rating">★★★★★</div>
+                        <blockquote class="review-text">"Magee Plumbing handled our complete bathroom remodel perfectly. Professional work from start to finish, and they stayed within our budget and timeline. Jeff goes above and beyond for his customers."</blockquote>
+                        <cite class="reviewer">- Mike R., Green Bay</cite>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="stars" aria-label="5 star rating">★★★★★</div>
+                        <blockquote class="review-text">"Excellent service for our kitchen sink installation and garbage disposal repair. Fast, reliable, and the work was done perfectly. They're our go-to plumbers now!"</blockquote>
+                        <cite class="reviewer">- Jennifer L., Green Bay</cite>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="stars" aria-label="4 star rating">★★★★☆</div>
+                        <blockquote class="review-text">"Very pleased with the fixture replacements throughout our home. Professional service, fair pricing, and they cleaned up after themselves. Will definitely use them again."</blockquote>
+                        <cite class="reviewer">- Tom K., Green Bay</cite>
+                    </article>
+                </div>
+            </section>
+
+            <section id="contact" aria-labelledby="contact-heading">
+                <h2 id="contact-heading">Contact Magee Plumbing</h2>
+                <p>Ready to schedule your plumbing service? Contact us today for professional, reliable plumbing solutions in Green Bay and surrounding areas.</p>
+                
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon" aria-hidden="true">📞</div>
+                        <h3 class="contact-title">Call Us</h3>
+                        <div class="contact-info">
+                            <a href="tel:920-498-9727" class="contact-link" aria-label="Call Magee Plumbing at 920-498-9727">(920) 498-9727</a>
+                            <br>Available by appointment
+                            <br>Emergency services available
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon" aria-hidden="true">📍</div>
+                        <h3 class="contact-title">Visit Us</h3>
+                        <div class="contact-info">
+                            <address>
+                                1192 Reed Street<br>
+                                Green Bay, WI 54303
+                            </address>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon" aria-hidden="true">⏰</div>
+                        <h3 class="contact-title">Business Hours</h3>
+                        <div class="contact-info">
+                            <strong>Monday - Friday:</strong> 8:00 AM - 5:00 PM<br>
+                            <strong>Saturday - Sunday:</strong> Closed<br>
+                            <em>Emergency appointments available</em>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon" aria-hidden="true">🏆</div>
+                        <h3 class="contact-title">Service Areas</h3>
+                        <div class="contact-info">
+                            Green Bay & Surrounding Areas<br>
+                            Residential & Commercial<br>
+                            Licensed & Insured<br>
+                            <em>27+ Years of Experience</em>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p>&copy; 2025 Magee Plumbing. All rights reserved. Licensed plumbing contractor serving Green Bay, Wisconsin and surrounding areas.</p>
+                </div>
+                <ul class="
